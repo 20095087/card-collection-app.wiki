@@ -17,7 +17,13 @@ List of functions:
 ***
 
 <h3 name="1">addCard()</h3>
-This function |   1) Add Card                       | allows the user to add a card to their collection.
+This function |1) Add Card| allows the user to add a card to their collection.
+
+```Kotlin
+    fun add(card: Card): Boolean{
+        return cards.add(card)
+    }
+```
 
 When the user choses option 1 from the menu, they will be asked to enter details of the card that they want to add. 
 
@@ -39,6 +45,29 @@ These rarities are:
 * ultra rare
 
 If the user enters a rarity that does not match one of the preset rarities then the user is prompted to enter the rarity once again. To make it easier for the user to know which rarities are available, we have displayed a list of rarities when asking the user to enter a rarity. This should make it easier for the user to enter a correct rarity.
+
+The following code block is the addCard() function. You can see that the validation of the rarities and quality are done in their own Utility files. This allows us to get rid of repeated code and make the code cleaner and more readable.
+
+```Kotlin
+    // validate if the rarity is one of the allowed categories
+    while(!RarityUtility.isValidRarity(rarity)) {
+        // if the category is correct then break out of the while loop
+        if(RarityUtility.isValidRarity(rarity)){
+            break
+        }
+        rarity = readNextLine("Enter card rarity \n (common, uncommon,rare,very rare, ultra rare): ")
+    }
+    // getting the user to enter card quality between 1-10
+    var quality = readNextInt("Enter card quality(0 to 10): ")
+    while(!Utilities.validRange(quality,0,10)) {
+        // if the quality is in-correct then ask user for input again
+        quality = readNextInt("Enter card quality(0 to 10): ")
+        // if the quality is within range
+        if(Utilities.validRange(quality,0,10)){
+            break
+        }
+    }
+```
 
 ***
 
