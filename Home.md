@@ -50,6 +50,7 @@ This is what the menu looks like:
                   |   4) List all Cards                 |
                   ---------------------------------------
                   |   5) Search by Rarity               |
+                  |   6) Search by Name                 |
                   ---------------------------------------
                   |   0) Exit                           |
                   ---------------------------------------
@@ -66,12 +67,13 @@ The menu is displayed in the main function by running the runMenu() function.
 <h3 name="3">What can it do?</h3>
 So far the app has a couple of functions that the user can use.
 
+0. Exit
 1. Add cards
 2. Update cards
 3. Delete cards
 4. Display all cards
 5. Search by Rarity
-6. Exit
+6. Search by Name
 
 The app has persistence implemented into it therefore it can save and load the users cards collection. This is especially handy as we want to keep track of the cards the user has collected and allow them to execute functions on those cards.
 
