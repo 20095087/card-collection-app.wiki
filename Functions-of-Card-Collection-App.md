@@ -72,7 +72,7 @@ The following code block is the addCard() function. You can see that the validat
 ***
 
 <h3 name="2">updateCard()</h3>
-
+This function allows the user to update an already existing card
 
 ***
 
