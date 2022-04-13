@@ -47,10 +47,9 @@ This is what the menu looks like:
                   |   1) Add Card                       |
                   |   2) Update Card                    |
                   |   3) Delete Card                    |
-                  |   4) List all Cards                 |
+                  |   4) List Cards                     |
                   ---------------------------------------
-                  |   5) Search by Rarity               |
-                  |   6) Search by Name                 |
+                  |   5) Search by Name                 |
                   ---------------------------------------
                   |   0) Exit                           |
                   ---------------------------------------
@@ -72,8 +71,7 @@ So far the app has a couple of functions that the user can use.
 2. Update cards
 3. Delete cards
 4. Display all cards
-5. Search by Rarity
-6. Search by Name
+5. Search by Name
 
 The app has persistence implemented into it therefore it can save and load the users cards collection. This is especially handy as we want to keep track of the cards the user has collected and allow them to execute functions on those cards.
 
