@@ -10,9 +10,10 @@ List of functions:
 * [adding cards](#1)
 * [updating cards](#2)
 * [deleting cards](#3)
-* [listing all cards](#4)
-* [searching for cards by rarity](#5)
-* [searching for cards by name](#6)
+* [listing cards](#4)
+* [search by name](#5)
+* [number of cards](#6)
+* [number of cards by rarity](*7)
 
 ***
 
@@ -81,17 +82,21 @@ This function allows the user to update an already existing card
 
 ***
 
-<h3 name="4">listAllCards()</h3>
+<h3 name="4">listCards()</h3>
 
 
 ***
 
-<h3 name="5">searchByRarity()</h3>
+<h3 name="5">searchByName()</h3>
 
 
 ***
 
-<h3 name="6">searchByName()</h3>
+<h3 name="6">numberOfCards()</h3>
 
+
+***
+
+<h3 name="7">numberOfCardsByRarity()</h3>
 
 ***
