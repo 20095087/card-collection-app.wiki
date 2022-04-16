@@ -96,6 +96,28 @@ Next we validate quality. Quality is usually a number from 1 to 10, 1 being lowe
 
 The update function takes in the new details and assigns them to the hosen card. There is validation in the update function to check if the cards array is empty. If the card array is not empty then we proceed to update the card. We also display a message in the console if the card was created or not.
 
+The validation of the rarity and quality is the same as the addCard functions. We used the utilities to validate the entered details.
+
+### Update function in CardAPI
+```Kotlin
+    fun updateCard(indexToUpdate: Int, card: Card?): Boolean {
+        //find the card object by the index number
+        val foundCard = findCard(indexToUpdate)
+
+        //if the note exists, use the card details passed as parameters to update the found card in the ArrayList.
+        if ((foundCard != null) && (card != null)) {
+            foundCard.name = card.name
+            foundCard.cardNum = card.cardNum
+            foundCard.rarity = card.rarity
+            foundCard.quality = card.quality
+            return true
+        }
+
+        //if the card was not found, return false, indicating that the update was not successful
+        return false
+    }
+```
+
 ***
 
 <h3 name="3">deleteCard()</h3>
