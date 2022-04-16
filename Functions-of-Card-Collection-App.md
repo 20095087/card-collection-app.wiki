@@ -73,7 +73,28 @@ The following code block is the addCard() function. You can see that the validat
 ***
 
 <h3 name="2">updateCard()</h3>
-This function allows the user to update an already existing card
+This function allows the user to update an already existing card.
+
+Once the user has chosen this option, they will be prompted to enter the new details.
+
+These details are:
+- card name
+- card number
+- card rarity
+- card quality
+
+We cannot add any validation for card name as cards have different names. We also cannot add validation to card number as typically a card belongs to a set an the amount of cards in a set is variable, meaning it can be any number of cards.
+
+But we can add validation to rarity and quality. Typically cards have different types rarities that usually determine the cards value. The rarities are typically:
+- common
+- uncommon
+- rare
+- very rare
+- ultra rare
+
+Next we validate quality. Quality is usually a number from 1 to 10, 1 being lowest and 10 being the highest. The quality of the card is a major factor in determining the cards value. Quality is assigned depending if the card is damaged or how centered it is.
+
+The update function takes in the new details and assigns them to the hosen card. There is validation in the update function to check if the cards array is empty. If the card array is not empty then we proceed to update the card. We also display a message in the console if the card was created or not.
 
 ***
 
