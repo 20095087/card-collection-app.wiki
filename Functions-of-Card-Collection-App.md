@@ -121,7 +121,38 @@ The validation of the rarity and quality is the same as the addCard functions. W
 ***
 
 <h3 name="3">deleteCard()</h3>
+The user is also able to delete existing cards. When the user choses option 3 to delete a card, a list of all the cards will be displayed and the user is prompted to enter the index of the card to delete.
 
+When the user enters the index, we validate if the card to delete exists to display a message to the user if the deletion was successful or not. 
+
+This is possible as we create a variable that then we can cuse to validate if the card exists. This variable is also responsible for deleting the card as we call the deleteCard function from CardAPI and pass in the index of the card to delete.
+
+```Kotlin
+// list the cards
+    listAllCards()
+    // if there are cards
+    if (cardAPI.numberOfCards() > 0) {
+        //only ask the user to choose the card to delete if card exist
+        val indexToDelete = readNextInt("Enter the index of the card to delete: ")
+        //pass the index of the card to CardAPI for deleting and check for success.
+        val cardToDelete = cardAPI.deleteCard(indexToDelete)
+        if (cardToDelete != null) {
+            println("Delete Successful! Deleted card: ${cardToDelete.name}")
+        } else {
+            println("Delete NOT Successful")
+        }
+    }
+```
+
+More validation is done in CardAPI deleteCard function to ensure that the passed in index is correct and within the size of the card arraylist. 
+
+This is done with the use of the utilities function that we have created. This function takes in the index and an arraylist, which is the cards arraylist. Then the function checks if the index is within the size and returns the result. If the index is within the size then we return as true, else as false.
+
+```Kotlin
+fun isValidListIndex(index: Int, list: List<Any>): Boolean {
+        return (index >= 0 && index < list.size)
+    }
+```
 
 ***
 
