@@ -50,6 +50,7 @@ This is what the menu looks like:
                   |   4) List Cards                     |
                   ---------------------------------------
                   |   5) Search by Name                 |
+                  |   6) Number of cards by Rarity      |
                   ---------------------------------------
                   |   0) Exit                           |
                   ---------------------------------------
