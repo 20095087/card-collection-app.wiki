@@ -98,7 +98,6 @@ The update function takes in the new details and assigns them to the hosen card.
 
 The validation of the rarity and quality is the same as the addCard functions. We used the utilities to validate the entered details.
 
-### Update function in CardAPI
 ```Kotlin
     fun updateCard(indexToUpdate: Int, card: Card?): Boolean {
         //find the card object by the index number
