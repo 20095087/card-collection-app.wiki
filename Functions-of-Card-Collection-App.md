@@ -218,6 +218,18 @@ fun listByRarity() {
     }
 }
 ```
+
+Lastly the first option displays all details of the cards along with their index. This is used when updating cards or deleting cards.
+
+```Kotlin
+// this function will allow the user to display all the existing cards
+fun listAllCards(){
+    //logger.info{"listCards() function invoked"}
+    if(cardAPI.numberOfCards() > 0){
+        println(cardAPI.listAllCards())
+    }else println("No cards stored")
+}
+```
 ***
 
 <h3 name="5">searchByName()</h3>
