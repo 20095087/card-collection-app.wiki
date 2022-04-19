@@ -249,9 +249,49 @@ When the user choses option 5, they are prompted to enter the name of the card t
 
 <h3 name="6">numberOfCards()</h3>
 
+This function is very simple. We display the size of the cards arraylist size. This tells us how many cards are currently in the array.
+
+```Kotlin
+    // returns the amount of cards.
+    fun numberOfCards(): Int {
+        return cards.size
+    }
+```
+
+This function is only used to display the amount of cards that are in the cards arraylist.
 
 ***
 
 <h3 name="7">numberOfCardsByRarity()</h3>
+
+This function displays the amount of cards by rarity that are stored in the cards arraylist. This function is used to quickly and efficiently display the amount of cards for each rarity. This cuts down on the time that the user would have to spend on counting their cards if they wanted to know how many common or rare cards they own.
+
+```Kotlin
+    // this function is responsible for counting cards from all rarities.
+    fun numberOfCardsByRarity(): String {
+        var numOfCardsByRarity =
+            """
+                 >---------------------------------------
+                 >|      NUMBER OF CARDS BY RARITY      |
+                 >---------------------------------------
+                 > Common: ${numberOfCommons()}        
+                 > Uncommon: ${numberOfUncommons()}    
+                 > Rare: ${numberOfRares()}            
+                 > Very Rare: ${numberOfVeryRares()}   
+                 > Ultra Rare: ${numberOfUltraRares()} 
+                 >
+            """.trimMargin(">")
+        return numOfCardsByRarity
+    }
+
+    // functions responsible for counting cards by rarities
+    fun numberOfCommons(): Int = cards.count { card: Card -> card.rarity.equals("common") }
+    fun numberOfUncommons(): Int = cards.count { card: Card -> card.rarity.equals("uncommon") }
+    fun numberOfRares(): Int = cards.count { card: Card -> card.rarity.equals("rare") }
+    fun numberOfVeryRares(): Int = cards.count { card: Card -> card.rarity.equals("very rare") }
+    fun numberOfUltraRares(): Int = cards.count { card: Card -> card.rarity.equals("ultra rare") }
+```
+
+This function displays a more decorated list which shows the amount of cards for each rarity. We created 5 lambda function that return an int. These functions count the amount of cards for each rarity and then are called in the numberOfCardsByRarity function which then returns a string variable with all of the information to display.
 
 ***
