@@ -234,7 +234,17 @@ fun listAllCards(){
 
 <h3 name="5">searchByName()</h3>
 
+The search by name function can be used by the user to find all cards that contain said name or word. This function would be very useful if the collection of cards had a large number of cards stored. Searching for a card by name would be much more efficient than having to look at each card individually from a list.
 
+When the user choses option 5, they are prompted to enter the name of the card that they want to search for. This option then passes the entered name to another function that is stored in CardAPI. This is a lambda function that filters through the cards arraylist. If a card contains the passed in name, the function creates a string that separates each of the cards with `\n`. This allows us to display the cards details in a clean and readable manner.
+
+```Kotlin
+    // this function looks through the cards and displays cards with
+    // the corresponding name.
+    fun searchByName(name: String) =
+        cards.filter { card -> card.name.contains(name, ignoreCase = true) }
+            .joinToString(separator = "\n") { card -> cards.indexOf(card).toString() + ": " + card.toString() }
+```
 ***
 
 <h3 name="6">numberOfCards()</h3>
