@@ -157,7 +157,67 @@ fun isValidListIndex(index: Int, list: List<Any>): Boolean {
 
 <h3 name="4">listCards()</h3>
 
+The lsitCards function can be called by the user with the option 4. This function displays a sub-menu with three more options for the user to choose from. The chosen option will then display cards specific to the functions. For example if the user enters option 2, they will be prompted to enter the quality of the cards they want to view. This will display cards only of said quality.
 
+```Kotlin 
+fun listCards() {
+    // if there are notes
+    if (cardAPI.numberOfCards() > 0) {
+        val option = readNextInt(
+            """
+                  > --------------------------------
+                  > |   1) View ALL cards          |
+                  > |   2) View by quality         |
+                  > |   3) View by rarity          |
+                  > --------------------------------
+         > ==>> """.trimMargin(">"))
+
+        when (option) {
+            1 -> listAllCards();
+            2 -> listByQuality();
+            3 -> listByRarity();
+            else -> println("Invalid option entered: " + option)
+        }
+    } else {
+        println("Option Invalid - No cards stored");
+    }
+}
+```
+
+This function contains validation to make sure that the app does not crash.
+
+The third option from the sub-menu works the same as option 2 but instead of listing cards by quality we list cards by rarity. This option also calss a function that displays another menu form which the user can chose the rarity of the cards to list.
+
+```Kotlin
+// list by rarity function
+// this function prints a sub-menu which the user can choose from
+fun listByRarity() {
+    // if there are cards
+    if (cardAPI.numberOfCards() > 0) {
+        val option = readNextInt(
+            """
+                  > --------------------------------
+                  > |   1) common                  |
+                  > |   2) uncommon                |
+                  > |   3) rare                    |
+                  > |   4) very rare               |
+                  > |   5) ultra rare              |
+                  > --------------------------------
+         > ==>> """.trimMargin(">"))
+
+        when (option) {
+            1 -> println(cardAPI.listByRarity("common"))
+            2 -> println(cardAPI.listByRarity("uncommon"))
+            3 -> println(cardAPI.listByRarity("rare"))
+            4 -> println(cardAPI.listByRarity("very rare"))
+            5 -> println(cardAPI.listByRarity("ultra rare"))
+            else -> println("Invalid option entered: " + option)
+        }
+    } else {
+        println("Option Invalid - No cards stored");
+    }
+}
+```
 ***
 
 <h3 name="5">searchByName()</h3>
